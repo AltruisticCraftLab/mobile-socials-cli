@@ -42,7 +42,8 @@ var downloadFile = async (url, dest, retries = 3) => {
   }
 };
 var repoBaseURL = `https://cdn.jsdelivr.net/gh/AltruisticCraftLab/mobile-starter-snippets@latest/socials`;
-var targetDir = join(process.cwd(), "src/components/socials");
+var outputArg = process.argv.find((a) => a.startsWith("--output="))?.split("=")[1];
+var targetDir = outputArg ? join(process.cwd(), outputArg) : join(process.cwd(), "src/components/socials");
 ensureDir(targetDir);
 var files = [
   "apple.tsx",

@@ -58,7 +58,12 @@ const downloadFile = async (url: string, dest: string, retries = 3) => {
 // Use jsDelivr CDN instead of raw.githubusercontent.com
 const repoBaseURL = `https://cdn.jsdelivr.net/gh/AltruisticCraftLab/mobile-starter-snippets@latest/socials`;
 
-const targetDir = join(process.cwd(), "src/components/socials");
+const outputArg = process.argv
+  .find((a) => a.startsWith("--output="))
+  ?.split("=")[1];
+const targetDir = outputArg
+  ? join(process.cwd(), outputArg)
+  : join(process.cwd(), "src/components/socials");
 ensureDir(targetDir);
 
 // Define all files to download
